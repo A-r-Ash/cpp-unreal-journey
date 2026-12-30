@@ -1,0 +1,48 @@
+# Visual Studio: user settings and build output
+.vs/
+.vscode/
+x64/
+x86/
+Win32/
+[Dd]ebug/
+[Rr]elease/
+*.user
+*.suo
+*.VC.db
+*.VC.opendb
+*.opensdf
+*.sdf
+*.ipch
+ipch/
+*.obj
+*.pdb
+*.ilk
+*.idb
+*.tlog
+*.log
+*.recipe
+*.exe
+*.dll
+*.lib
+*.exp
+
+# Unreal Engine: everything the engine rebuilds by itself
+Binaries/
+DerivedDataCache/
+Intermediate/
+Saved/
+Build/
+*.VC.*
+
+# Unreal regenerates its Visual Studio solution, so don't upload it
+unreal/**/*.sln
+unreal/**/*.slnx
+unreal/**/*.vcxproj
+unreal/**/*.vcxproj.filters
+
+# Secrets and system files
+.env
+*.pem
+*.key
+Thumbs.db
+desktop.ini

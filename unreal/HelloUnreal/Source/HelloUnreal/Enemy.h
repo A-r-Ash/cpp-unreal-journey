@@ -27,6 +27,12 @@ public:
 	UPROPERTY(EditAnywhere, Category = "Enemy")
 	int32 Health = 30;
 
+	UPROPERTY(EditAnywhere, Category = "Enemy")
+	float Speed = 150.f;
+
+	UPROPERTY(EditAnywhere, Category = "Enemy")
+	float DetectRange = 1000.f;
+
 	virtual void TakeHit(int32 damage);
 
 	UFUNCTION(CallInEditor, Category = "Enemy")

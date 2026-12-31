@@ -5,12 +5,13 @@
 #include "Components/StaticMeshComponent.h"
 #include "Components/SphereComponent.h"
 #include "GameFramework/Pawn.h"
+#include "Kismet/GameplayStatics.h"
 
 // Sets default values
 AEnemy::AEnemy()
 {
  	// Set this actor to call Tick() every frame.  You can turn this off to improve performance if you don't need it.
-	PrimaryActorTick.bCanEverTick = false;
+	PrimaryActorTick.bCanEverTick = true;
 	Body = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Body"));
 	RootComponent = Body;
 
@@ -34,6 +35,24 @@ void AEnemy::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
 
+	APawn* Player = UGameplayStatics::GetPlayerPawn(this, 0);
+
+	// TODO 1: if there is no player, leave the function
+	if (Player == nullptr) return;
+
+	// TODO 2: the arrow from me to the player (target minus me)
+	FVector ToPlayer = Player->GetActorLocation() - GetActorLocation();
+	ToPlayer.Z = 0.f;
+
+		// TODO 3: the same arrow, but 1 long
+	FVector Direction = ToPlayer.GetSafeNormal();
+
+	FVector Step = Direction * Speed * DeltaTime;
+	if (ToPlayer.Size() <=  DetectRange)
+	{
+		AddActorWorldOffset(Step);
+	}
+	
 }
 
 void AEnemy::TakeHit(int32 damage)

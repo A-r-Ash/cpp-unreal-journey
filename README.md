@@ -67,6 +67,7 @@ Oldest first. New entries go at the bottom.
 | Dec 30 | Enemy and Boss in Unreal | Components, `UPROPERTY`, inheritance | 5/6 | 40 min |
 | Dec 30 | TakeHit in Unreal | `virtual`, `Super`, editor buttons | 5/6 | 25 min |
 | Dec 30 | Overlaps | Trigger zone, events, `Cast`, `Destroy` | 5/6 | 39 min |
+| Dec 31 | DeltaTime and chasing | Units per second, arrow to a target, length, `GetSafeNormal` | 6/6 | 47 min |
 
 ## Cold tests
 
@@ -93,6 +94,8 @@ Oldest first. New entries go at the bottom.
 | Dec 28 | Gun | Class right after two small fixes |
 | Dec 29 | Arena | 2 of 7 lines alone, 7 of 7 after fixes |
 | Dec 30 | Enemy, Boss, Goblin (Unreal) | Goblin and the destroy check alone, the rest guided |
+| Dec 31 | Warmup01: Weapon and Player again | 11 min from memory, with hints on `std::move` |
+| Dec 31 | Enemies that chase the player (Unreal) | Detect range alone, movement guided |
 
 ## What works and what doesn't
 

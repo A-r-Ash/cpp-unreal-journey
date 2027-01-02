@@ -4,6 +4,8 @@
 #include "Pickup.h"
 #include "Components/StaticMeshComponent.h"
 #include "Components/SphereComponent.h"
+#include "GameFramework/Pawn.h"
+#include "GameFramework/PlayerState.h"
 
 // Sets default values
 APickup::APickup()
@@ -26,10 +28,11 @@ APickup::APickup()
 void APickup::BeginPlay()
 {
 	Super::BeginPlay();
-
-	UE_LOG(LogTemp, Warning, TEXT("Pickup spawned: %s"), *GetName());
 	SetLifeSpan(LifeSeconds);
-	
+
+	// TODO 1: connect the Trigger's overlap event to OnTriggerOverlap
+	Trigger->OnComponentBeginOverlap.AddDynamic(this, &APickup::OnTriggerOverlap);
+
 }
 
 // Called every frame
@@ -43,5 +46,36 @@ void APickup::EndPlay(const EEndPlayReason::Type EndPlayReason)
 {
 	Super::EndPlay(EndPlayReason);
 	UE_LOG(LogTemp, Warning, TEXT("Pickup ended: %s, reason %d"), *GetName(), static_cast<int32>(EndPlayReason));
+}
+
+void APickup::OnTriggerOverlap(UPrimitiveComponent* OverlappedComp, AActor* OtherActor, UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult)
+{
+	// TODO 2: only if OtherActor is a Pawn:
+	//             print "Collected" and this pickup's name
+	//             remove this pickup from the world
+
+	if (APawn* Player = Cast<APawn>(OtherActor))
+	{
+		APlayerState* State = Player->GetPlayerState();
+
+		if (State != nullptr)
+		{
+			float NewScore = State->GetScore() + Value;
+
+			if (NewScore < 0.f)
+			{
+				NewScore = 0.f;
+			}
+
+			State->SetScore(NewScore);
+
+			UE_LOG(LogTemp, Warning, TEXT("Score: %.0f"), NewScore);
+			Destroy();
+		}
+
+		
+	}
+
+	
 }
 

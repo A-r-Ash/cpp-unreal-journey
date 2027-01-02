@@ -69,6 +69,7 @@ Oldest first. New entries go at the bottom.
 | Dec 30 | Overlaps | Trigger zone, events, `Cast`, `Destroy` | 5/6 | 39 min |
 | Dec 31 | DeltaTime and chasing | Units per second, arrow to a target, length, `GetSafeNormal` | 6/6 | 47 min |
 | Jan 1, 2027 | The spawner | `SpawnActor`, `TSubclassOf`, counting time, a spawn limit | 5/6 | 26 min |
+| Jan 1, 2027 | Coins and score | Collect on touch, `PlayerState`, `SetScore` | 6/6 | 46 min |
 
 ## Cold tests
 
@@ -99,6 +100,7 @@ Oldest first. New entries go at the bottom.
 | Dec 31 | Enemies that chase the player (Unreal) | Detect range alone, movement guided |
 | Jan 1, 2027 | Warmup02: ScoreBoard | 11 min from memory, one line fixed with a hint |
 | Jan 1, 2027 | Enemy spawner (Unreal) | Timer and spawn limit alone, one off-by-one fixed after |
+| Jan 1, 2027 | Coins with a score (Unreal) | "Never below 0" rule alone, overlap line looked up |
 
 ## What works and what doesn't
 

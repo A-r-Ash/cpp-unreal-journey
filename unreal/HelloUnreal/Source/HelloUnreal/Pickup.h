@@ -26,12 +26,17 @@ public:
 	
 
 	UPROPERTY(EditAnywhere, Category = "Pickup")
-	float LifeSeconds = 5.f;
+	float LifeSeconds = 0.f;
+
+	UPROPERTY(EditAnywhere, Category = "Pickup")
+	int32 Value = 1;
 
 protected:
 	// Called when the game starts or when spawned
 	virtual void BeginPlay() override;
 	virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;
+	UFUNCTION()
+	void OnTriggerOverlap(UPrimitiveComponent* OverlappedComp, AActor* OtherActor, UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult);
 
 public:	
 	// Called every frame
